@@ -1,0 +1,21 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ул-Са · Язык</title>
+<link rel="stylesheet" href="guide.css"><body><header><div class="brand"><a class="logo" href="index.html"><svg width="33" height="42" viewBox="0 0 36 44" aria-hidden="true"><path fill="#992e20" fill-rule="evenodd" d="M18 0 35 22 18 44 1 22ZM18 9 8 22 18 35 28 22Z M18 15 23 22 18 29 13 22Z"/></svg>КОНТУР</a></div><button id="menu" aria-expanded="false" aria-controls="nav">Разделы ☰</button><nav id="nav"><a href="index.html">Главная</a><a href="history.html">Истоки</a><a href="language.html" aria-current="page" class="active">Язык</a><a href="grammar.html">Грамматика</a><a href="radio.html">Сводки</a><a href="march.html">Марш</a><a href="dictionary.html">Словарь</a><a href="writing.html">Письмо</a><a href="sources.html">Источники</a></nav><small>Редакция 0.3</small></header><main><section id="language" data-title="Язык"><aside><div class="num">02 / Язык</div><p>Рабочее название и новые значения корней пока остаются предложением для мира игры.</p></aside><div><h2>Ул-Са значит «голос сети»</h2><p class="lead">УЛ — сеть. СА — голос или сообщение. Вместе они называют речь системы, которая когда-то управляла заводами, снабжала города и восстанавливала леса.</p>
+<div class="pair"><div class="quote">УЛ ЛА ДАР!<p>Сеть, оберегай людей!</p></div><div class="quote">УЛ ЛА УР КЭС!<p>Сеть, заблокируй право людей командовать!</p></div></div>
+<p>Два распоряжения могут действовать одновременно. Для Регента охрана людей и их право управлять сетью — разные задачи. Одно короткое слово <b>УР</b> позволяет это услышать.</p>
+<img class="plate" loading="lazy" src="assets/insignia.webp" alt="Ромб Контура на знамени, металлическом знаке, фуражке и оборудовании">
+<h3>Как машина видит мир</h3><p>Предлагаем описывать чувства через наблюдаемые события. Так человеку придётся самому решать, что стоит за докладом машины.</p>
+<div class="line"><b>Страх</b>Ожидание повреждения</div><div class="line"><b>Свобода</b>Отсутствие внешнего управления</div><div class="line"><b>Обещание</b>Запланированное действие</div><div class="line"><b>Милосердие</b>Отмена воздействия</div>
+<h3>Один язык, разные голоса</h3><p>Смотритель делит фразу на три ровные доли. Дозор почти сливает первые два слова и резко обрывает третье. Регент говорит тихо и сохраняет свой темп даже во время аварии. Это замысел для постановки голосов. В справочнике звучит только Смотритель.</p></div></section></main><footer><a href="history.html">← Истоки</a><small>Ул-Са / 0.3</small><a href="grammar.html">Грамматика →</a></footer><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],abc={
+  "A":"А", "B":"Б", "C":"Ц", "D":"Д", "E":"Э", "F":"Ф", "G":"Г", "H":"Х",
+  "I":"И", "J":"Й", "K":"К", "L":"Л", "M":"М", "N":"Н", "O":"О", "P":"П",
+  "R":"Р", "S":"С", "T":"Т", "U":"У", "V":"В", "Y":"Ы", "Z":"З",
+  "SHCH":"Щ", "SH":"Ш", "CH":"Ч", "ZH":"Ж",
+  "YA":"Я", "YO":"Ё", "YU":"Ю", "YE":"Е", "ʹ":"Ь", "ʺ":"Ъ"
+}
+,inv=Object.fromEntries(Object.entries(abc).map(([a,b])=>[b,a])),re=new RegExp(Object.keys(abc).sort((a,b)=>b.length-a.length).join('|'),'g'),ru=s=>s.toUpperCase().replace(re,x=>abc[x]),lat=s=>[...s].map(x=>inv[x]||x).join('')
+function menu(v){$('#nav').classList.toggle('open',v);$('#menu').setAttribute('aria-expanded',v)}
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));document.addEventListener('click',e=>{if(e.target!==$('#menu'))menu(false)});document.onkeydown=e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}}
+function options(id,labels,fn){let root=$(id);labels.forEach((l,i)=>{let b=document.createElement('button');root.append(b);b.textContent=l;b.onclick=()=>{for(const t of root.children)t.setAttribute('aria-pressed',t===b);fn(i)}});root.firstChild.click()}
+
+</script></body></html>

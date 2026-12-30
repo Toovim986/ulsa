@@ -1,0 +1,34 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ул-Са · Главная</title>
+<link rel="stylesheet" href="guide.css"><body><header><div class="brand"><a class="logo" href="index.html"><svg width="33" height="42" viewBox="0 0 36 44" aria-hidden="true"><path fill="#992e20" fill-rule="evenodd" d="M18 0 35 22 18 44 1 22ZM18 9 8 22 18 35 28 22Z M18 15 23 22 18 29 13 22Z"/></svg>КОНТУР</a></div><button id="menu" aria-expanded="false" aria-controls="nav">Разделы ☰</button><nav id="nav"><a href="index.html" aria-current="page" class="active">Главная</a><a href="history.html">Истоки</a><a href="language.html">Язык</a><a href="grammar.html">Грамматика</a><a href="radio.html">Сводки</a><a href="march.html">Марш</a><a href="dictionary.html">Словарь</a><a href="writing.html">Письмо</a><a href="sources.html">Источники</a></nav><small>Редакция 0.3</small></header>
+<div id="top" style="scroll-margin-top:76px" class="hero"><div class="tag">Всё, что нам осталось &nbsp; / &nbsp; Справочник</div><h1>Ул-Са<span>Язык Контура</span></h1><p>Как машины отдают приказы, сообщают об опасности и говорят о людях. От первых корней до голоса Смотрителя.</p><a class="cta" href="radio.html">Собрать фразу <span>→</span></a> <a class="jump" href="dictionary.html">Словарь →</a></div>
+<div class="listen"><button class="play" id="sample" aria-label="Прослушать пример приказа">▶</button><div><small>Голос Смотрителя</small><div class="imp">ВЭК КАР ДАР</div></div><div class="wave" aria-hidden="true"></div><div><b>ВЭК КАР ДАР!</b><div class="gloss">Дозор, удерживать ворота!</div></div></div>
+<main><div class="directory"><a href="history.html"><small>01</small><b>Истоки</b>→<span>Толкин, Сало и три говора Мордора</span></a><a href="language.html"><small>02</small><b>Язык</b>→<span>Как устроен голос промышленной сети</span></a><a href="grammar.html"><small>03</small><b>Грамматика</b>→<span>Порядок слов, вопросы и отрицание</span></a><a href="radio.html"><small>04</small><b>Сводки</b>→<span>192 фразы с озвучкой и переводом</span></a><a href="march.html"><small>05</small><b>Марш</b>→<span>Строевая песня Контура</span></a><a href="dictionary.html"><small>06</small><b>Словарь</b>→<span>3 824 статьи на трёх языках</span></a><a href="writing.html"><small>07</small><b>Письмо</b>→<span>Письмо «Импульс» и «Устав»</span></a><a href="sources.html"><small>08</small><b>Источники</b>→<span>Обе памятки, словари и исследования</span></a></div></main><footer><a href="sources.html">← Источники</a><small>Ул-Са / 0.3</small><a href="history.html">Истоки →</a></footer><script src="voice.js"></script><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],abc={
+  "A":"А", "B":"Б", "C":"Ц", "D":"Д", "E":"Э", "F":"Ф", "G":"Г", "H":"Х",
+  "I":"И", "J":"Й", "K":"К", "L":"Л", "M":"М", "N":"Н", "O":"О", "P":"П",
+  "R":"Р", "S":"С", "T":"Т", "U":"У", "V":"В", "Y":"Ы", "Z":"З",
+  "SHCH":"Щ", "SH":"Ш", "CH":"Ч", "ZH":"Ж",
+  "YA":"Я", "YO":"Ё", "YU":"Ю", "YE":"Е", "ʹ":"Ь", "ʺ":"Ъ"
+}
+,inv=Object.fromEntries(Object.entries(abc).map(([a,b])=>[b,a])),re=new RegExp(Object.keys(abc).sort((a,b)=>b.length-a.length).join('|'),'g'),ru=s=>s.toUpperCase().replace(re,x=>abc[x]),lat=s=>[...s].map(x=>inv[x]||x).join('')
+function menu(v){$('#nav').classList.toggle('open',v);$('#menu').setAttribute('aria-expanded',v)}
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));document.addEventListener('click',e=>{if(e.target!==$('#menu'))menu(false)});document.onkeydown=e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}}
+function options(id,labels,fn){let root=$(id);labels.forEach((l,i)=>{let b=document.createElement('button');root.append(b);b.textContent=l;b.onclick=()=>{for(const t of root.children)t.setAttribute('aria-pressed',t===b);fn(i)}});root.firstChild.click()}
+
+const words=[
+  [['ВЭК','Дозор'],['РОН','Гарнизон'],['ШИР','Разведка'],['НЭМ','Ремонтный рой']],
+  [['КАР','ворота'],['ТЭЛ','штаб'],['РУМ','док'],['ОШ','склад']],
+  [['ДАР','удерживать','удерживает'],['КЭС','блокировать','блокирует'],['ЗИН','проверить','проверяет'],['ЭМ','оставить','оставляет']],
+], bank=voiceBank, cuts=[[[.02,.65],[1.18,1.73],[1.79,2.44]],[[.02,.548],[.548,1.079],[1.079,1.74]],[[.02,.70],[.73,1.378],[1.378,1.98]],[[.02,.61],[.8,1.38],[1.91,2.49]]]
+let mode=0,ctx,buf,playing,seq=0,sources=[]
+const indices=()=>all('#slots select').map(x=>x.selectedIndex)
+function stop(){seq++;sources.forEach(s=>s.stop());sources=[];playing=null;$('#sample').textContent='▶';$('#sample').ariaLabel='Прослушать пример приказа';if($('#speak'))$('#speak').textContent='▶ Послушать';$('.wave').classList.remove('live')}
+document.getElementById('marchAudio')?.addEventListener('play',stop)
+async function play(btn,ids,m){document.getElementById('marchAudio')?.pause();
+let pause=btn===playing;stop();if(pause)return;playing=btn;let id=seq;btn.textContent=btn.id==='sample'?'■':'■ Остановить';if(btn.id==='sample')btn.ariaLabel='Остановить пример'
+try{ctx??=new AudioContext();await ctx.resume();buf??=Promise.all(bank.map(s=>ctx.decodeAudioData(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer)));let audio=await buf;if(seq!==id)return;let t=ctx.currentTime+.04;if(btn.id==='sample')$('.wave').classList.add('live')
+ids.forEach((n,j)=>{let s=ctx.createBufferSource(),g=ctx.createGain(),[a,b]=cuts[n][j],speed=(m===0?1.052:m===2&&j===2?1.155:.98)*.88,end=t+(b-a)/speed;s.buffer=audio[n];s.playbackRate.value=speed;s.connect(g).connect(ctx.destination);g.gain.setValueAtTime(0,t).linearRampToValueAtTime(1,t+.009).setValueAtTime(1,end-.025).linearRampToValueAtTime(0,end);s.start(t,a);s.stop(end);sources.push(s);if(j===2)s.onended=()=>{if(seq===id)stop()};t=end+[.085,.22,.165][m]})
+}catch(e){stop();btn.textContent='Ошибка звука';buf=null}}
+$('#sample').onclick=()=>play($('#sample'),[0,0,0],0);if($('#speak'))$('#speak').onclick=()=>play($('#speak'),indices(),mode)
+for(let j=0;j<90;j++)$('.wave').innerHTML+='<i style="height:'+(8+Math.abs(Math.sin(j*.112)*Math.cos(j*2.15))*90)+'%;animation-delay:-'+j*23+'ms"></i>'
+</script></body></html>

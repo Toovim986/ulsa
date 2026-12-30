@@ -1,0 +1,25 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ул-Са · Источники</title>
+<link rel="stylesheet" href="guide.css"><body><header><div class="brand"><a class="logo" href="index.html"><svg width="33" height="42" viewBox="0 0 36 44" aria-hidden="true"><path fill="#992e20" fill-rule="evenodd" d="M18 0 35 22 18 44 1 22ZM18 9 8 22 18 35 28 22Z M18 15 23 22 18 29 13 22Z"/></svg>КОНТУР</a></div><button id="menu" aria-expanded="false" aria-controls="nav">Разделы ☰</button><nav id="nav"><a href="index.html">Главная</a><a href="history.html">Истоки</a><a href="language.html">Язык</a><a href="grammar.html">Грамматика</a><a href="radio.html">Сводки</a><a href="march.html">Марш</a><a href="dictionary.html">Словарь</a><a href="writing.html">Письмо</a><a href="sources.html" aria-current="page" class="active">Источники</a></nav><small>Редакция 0.3</small></header><main><section id="sources" data-title="Источники"><aside><div class="num">08 / Источники</div><p>Основные материалы для проверки и дальнейшей работы над языком.</p></aside><div><h2>Библиотека</h2><div class="pair books"><div><small>01 / 16 страниц</small><h3>Longman Communication 3000</h3><p>Частота в разговоре и на письме. На сайте страницы словаря можно открыть из статьи.</p><a href="Longman-3000.pdf" target="_blank" rel="noopener">Открыть PDF ↗</a> · <a href="dictionary.html?set=11">Слова</a></div>
+<div><small>02 / 12 страниц</small><h3>Oxford 3000</h3><p>Список английских слов от A1 до B2. Уровень показывает, когда слово обычно начинают изучать.</p><a href="Oxford-3000.pdf" target="_blank" rel="noopener">Открыть PDF ↗</a> · <a href="dictionary.html?set=5">Слова</a></div></div><p>Оба файла входят в комплект сайта. <a href="https://skyeng.ru/magazine/kakie-slova-uchit-chtoby-legko-govorit-po-anglijski/">Статья Skyeng</a> помогла выбрать источники. Отдельный PDF Gold 3000 школы не найден.</p><p><a download href="Ul-Sa-3824.csv">Полный словарь · CSV</a> · <a download href="Ul-Sa-3000.csv">Основа · CSV</a></p><h3>История языка</h3><p>Дж. Р. Р. Толкин, «Властелин колец». В «Братстве Кольца» сопоставьте «Тень прошлого» и «Совет Элронда», в «Двух крепостях» — разговоры отрядов в главе «Урук-хай». История чёрного наречия изложена в приложении F.</p>
+<div id="refs"></div><h3>Материалы игры</h3><p>Основа — утверждённая история Регента и раздел «Контур» в Инспекторе игры «Всё, что нам осталось». Иллюстрации, шрифты, фонограммы и таблица соответствия букв взяты из проекта. Сайт работает автономно. Интернет понадобится для чтения внешних источников.</p></div></section></main><footer><a href="writing.html">← Письмо</a><small>Ул-Са / 0.3</small><a href="index.html">Главная →</a></footer><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],abc={
+  "A":"А", "B":"Б", "C":"Ц", "D":"Д", "E":"Э", "F":"Ф", "G":"Г", "H":"Х",
+  "I":"И", "J":"Й", "K":"К", "L":"Л", "M":"М", "N":"Н", "O":"О", "P":"П",
+  "R":"Р", "S":"С", "T":"Т", "U":"У", "V":"В", "Y":"Ы", "Z":"З",
+  "SHCH":"Щ", "SH":"Ш", "CH":"Ч", "ZH":"Ж",
+  "YA":"Я", "YO":"Ё", "YU":"Ю", "YE":"Е", "ʹ":"Ь", "ʺ":"Ъ"
+}
+,inv=Object.fromEntries(Object.entries(abc).map(([a,b])=>[b,a])),re=new RegExp(Object.keys(abc).sort((a,b)=>b.length-a.length).join('|'),'g'),ru=s=>s.toUpperCase().replace(re,x=>abc[x]),lat=s=>[...s].map(x=>inv[x]||x).join('')
+function menu(v){$('#nav').classList.toggle('open',v);$('#menu').setAttribute('aria-expanded',v)}
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));document.addEventListener('click',e=>{if(e.target!==$('#menu'))menu(false)});document.onkeydown=e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}}
+function options(id,labels,fn){let root=$(id);labels.forEach((l,i)=>{let b=document.createElement('button');root.append(b);b.textContent=l;b.onclick=()=>{for(const t of root.children)t.setAttribute('aria-pressed',t===b);fn(i)}});root.firstChild.click()}
+
+$('#refs').innerHTML=[
+['Eldamo · PE 17/11','Морфология надписи на Кольце','www.eldamo.org/content/words/word-746024523.html'],
+['Хельге Фаускангер','Орочьи языки и чёрное наречие. Комментарий к приложению F','ardalambion.net/orkish.htm'],
+['Дэвид Сало','Unutterable Words. Исходные материалы Толкина','www.tolkiendil.com/langues/english/midgardsmal/unutterable_words'],
+['Дэвид Сало','The Mind of the Dark Lord. Задание сценаристок и таблица говоров','www.tolkiendil.com/langues/english/midgardsmal/mind_dark_lord'],
+['Дуг Адамс','Братство Кольца. Комментарии к музыке фильма, с. 17 · PDF','www.elvish.org/gwaith/pdf/fotr_annotated_score_2.pdf#page=17'],
+['Росс и Ма','Modern Mandarin Chinese Grammar · PDF','api.pageplace.de/preview/DT0400.9781317805441_A23927371/preview-9781317805441_A23927371.pdf#page=24']
+].map(([n,t,u])=>'<div class="line"><span>'+n+'</span><a target="_blank" rel="noopener" href="https://'+u+'">'+t+' ↗</a></div>').join('')
+</script></body></html>

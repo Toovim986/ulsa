@@ -1,0 +1,19 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ул-Са · Письмо</title>
+<link rel="stylesheet" href="guide.css"><body><header><div class="brand"><a class="logo" href="index.html"><svg width="33" height="42" viewBox="0 0 36 44" aria-hidden="true"><path fill="#992e20" fill-rule="evenodd" d="M18 0 35 22 18 44 1 22ZM18 9 8 22 18 35 28 22Z M18 15 23 22 18 29 13 22Z"/></svg>КОНТУР</a></div><button id="menu" aria-expanded="false" aria-controls="nav">Разделы ☰</button><nav id="nav"><a href="index.html">Главная</a><a href="history.html">Истоки</a><a href="language.html">Язык</a><a href="grammar.html">Грамматика</a><a href="radio.html">Сводки</a><a href="march.html">Марш</a><a href="dictionary.html">Словарь</a><a href="writing.html" aria-current="page" class="active">Письмо</a><a href="sources.html">Источники</a></nav><small>Редакция 0.3</small></header><main><section id="script" data-title="Письмо"><aside><div class="num">07 / Письмо</div><p>Знаки Контура можно набрать кириллицей или латиницей. Доступны два начертания из игры.</p></aside><div><h2>Письмо Контура</h2><p>Ул-Са записывается знаками «Импульса». Введите фразу или имя, чтобы увидеть его начертание. Здесь меняется запись, смысл остаётся прежним.</p>
+<label>Текст для набора<input id="type" maxlength="160" value="УЛ СА" autocomplete="off"></label><div class="controls" id="faces"></div><div class="output"><div class="imp" id="preview"></div><p style="overflow-wrap:anywhere" id="reading"></p></div><div class="alphabet" id="abc"></div><p class="note">В каждом поле под знаком указаны кириллица и латиница. Например, SH передаёт Ш, а E — Э. Пробелы и знаки препинания разделяют слова.</p></div></section></main><footer><a href="dictionary.html">← Словарь</a><small>Ул-Са / 0.3</small><a href="sources.html">Источники →</a></footer><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],abc={
+  "A":"А", "B":"Б", "C":"Ц", "D":"Д", "E":"Э", "F":"Ф", "G":"Г", "H":"Х",
+  "I":"И", "J":"Й", "K":"К", "L":"Л", "M":"М", "N":"Н", "O":"О", "P":"П",
+  "R":"Р", "S":"С", "T":"Т", "U":"У", "V":"В", "Y":"Ы", "Z":"З",
+  "SHCH":"Щ", "SH":"Ш", "CH":"Ч", "ZH":"Ж",
+  "YA":"Я", "YO":"Ё", "YU":"Ю", "YE":"Е", "ʹ":"Ь", "ʺ":"Ъ"
+}
+,inv=Object.fromEntries(Object.entries(abc).map(([a,b])=>[b,a])),re=new RegExp(Object.keys(abc).sort((a,b)=>b.length-a.length).join('|'),'g'),ru=s=>s.toUpperCase().replace(re,x=>abc[x]),lat=s=>[...s].map(x=>inv[x]||x).join('')
+function menu(v){$('#nav').classList.toggle('open',v);$('#menu').setAttribute('aria-expanded',v)}
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));document.addEventListener('click',e=>{if(e.target!==$('#menu'))menu(false)});document.onkeydown=e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}}
+function options(id,labels,fn){let root=$(id);labels.forEach((l,i)=>{let b=document.createElement('button');root.append(b);b.textContent=l;b.onclick=()=>{for(const t of root.children)t.setAttribute('aria-pressed',t===b);fn(i)}});root.firstChild.click()}
+
+$('#type').oninput=()=>{let s=ru($('#type').value);$('#preview').textContent=s||'—';$('#reading').textContent=s?s+'  /  '+lat(s):'Введите текст'};$('#type').oninput()
+$('#abc').innerHTML=Object.keys(inv).sort((a,b)=>a.localeCompare(b,'ru')).map(k=>'<div class="letter"><span class="imp">'+k+'</span><small>'+k+' '+inv[k]+'</small></div>').join('')
+options('#faces',['Импульс','Устав'],i=>$('#script').classList.toggle('ust',!!i))
+</script></body></html>

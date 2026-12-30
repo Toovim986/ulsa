@@ -1,0 +1,38 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ул-Са · Сводки</title>
+<link rel="stylesheet" href="guide.css"><body><header><div class="brand"><a class="logo" href="index.html"><svg width="33" height="42" viewBox="0 0 36 44" aria-hidden="true"><path fill="#992e20" fill-rule="evenodd" d="M18 0 35 22 18 44 1 22ZM18 9 8 22 18 35 28 22Z M18 15 23 22 18 29 13 22Z"/></svg>КОНТУР</a></div><button id="menu" aria-expanded="false" aria-controls="nav">Разделы ☰</button><nav id="nav"><a href="index.html">Главная</a><a href="history.html">Истоки</a><a href="language.html">Язык</a><a href="grammar.html">Грамматика</a><a href="radio.html" aria-current="page" class="active">Сводки</a><a href="march.html">Марш</a><a href="dictionary.html">Словарь</a><a href="writing.html">Письмо</a><a href="sources.html">Источники</a></nav><small>Редакция 0.3</small></header><div class="listen"><button class="play" id="sample" aria-label="Прослушать пример приказа">▶</button><div><small>Голос Смотрителя</small><div class="imp">ВЭК КАР ДАР</div></div><div class="wave" aria-hidden="true"></div><div><b>ВЭК КАР ДАР!</b><div class="gloss">Дозор, удерживать ворота!</div></div></div>
+<main><section id="radio" data-title="Сводки"><aside><div class="num">04 / Сводки</div><p>Четыре отряда, четыре объекта, четыре действия и три интонации дают 192 варианта сводок.</p></aside><div><h2>Эфир Смотрителя</h2><p>Соберите сообщение из озвученных слов. Переключите интонацию и послушайте, как меняется последнее слово.</p>
+<div class="controls" id="modes"></div><div class="trio" id="slots"></div><div class="output" aria-live="polite"><div class="imp" id="signs"></div><b id="phrase"></b><p id="translation"></p></div>
+<div class="controls"><button id="speak" class="play">▶ Послушать</button><button id="copy">Скопировать фразу</button></div><div role="status" id="status"></div><p lang="en" id="enRadio"></p><p class="note">Звучат фрагменты четырёх записей из Инспектора. В приказе паузы короче, в докладе длиннее, в вопросе высота последнего слова повышается.</p></div></section></main><footer><a href="grammar.html">← Грамматика</a><small>Ул-Са / 0.3</small><a href="march.html">Марш →</a></footer><script src="voice.js"></script><script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)],abc={
+  "A":"А", "B":"Б", "C":"Ц", "D":"Д", "E":"Э", "F":"Ф", "G":"Г", "H":"Х",
+  "I":"И", "J":"Й", "K":"К", "L":"Л", "M":"М", "N":"Н", "O":"О", "P":"П",
+  "R":"Р", "S":"С", "T":"Т", "U":"У", "V":"В", "Y":"Ы", "Z":"З",
+  "SHCH":"Щ", "SH":"Ш", "CH":"Ч", "ZH":"Ж",
+  "YA":"Я", "YO":"Ё", "YU":"Ю", "YE":"Е", "ʹ":"Ь", "ʺ":"Ъ"
+}
+,inv=Object.fromEntries(Object.entries(abc).map(([a,b])=>[b,a])),re=new RegExp(Object.keys(abc).sort((a,b)=>b.length-a.length).join('|'),'g'),ru=s=>s.toUpperCase().replace(re,x=>abc[x]),lat=s=>[...s].map(x=>inv[x]||x).join('')
+function menu(v){$('#nav').classList.toggle('open',v);$('#menu').setAttribute('aria-expanded',v)}
+$('#menu').onclick=()=>menu(!$('#nav').classList.contains('open'));document.addEventListener('click',e=>{if(e.target!==$('#menu'))menu(false)});document.onkeydown=e=>{if(e.key==='Escape'&&$('#nav').classList.contains('open')){menu(false);$('#menu').focus()}}
+function options(id,labels,fn){let root=$(id);labels.forEach((l,i)=>{let b=document.createElement('button');root.append(b);b.textContent=l;b.onclick=()=>{for(const t of root.children)t.setAttribute('aria-pressed',t===b);fn(i)}});root.firstChild.click()}
+
+const words=[
+  [['ВЭК','Дозор'],['РОН','Гарнизон'],['ШИР','Разведка'],['НЭМ','Ремонтный рой']],
+  [['КАР','ворота'],['ТЭЛ','штаб'],['РУМ','док'],['ОШ','склад']],
+  [['ДАР','удерживать','удерживает'],['КЭС','блокировать','блокирует'],['ЗИН','проверить','проверяет'],['ЭМ','оставить','оставляет']],
+], bank=voiceBank, cuts=[[[.02,.65],[1.18,1.73],[1.79,2.44]],[[.02,.548],[.548,1.079],[1.079,1.74]],[[.02,.70],[.73,1.378],[1.378,1.98]],[[.02,.61],[.8,1.38],[1.91,2.49]]]
+let mode=0,ctx,buf,playing,seq=0,sources=[]
+const indices=()=>all('#slots select').map(x=>x.selectedIndex)
+function stop(){seq++;sources.forEach(s=>s.stop());sources=[];playing=null;$('#sample').textContent='▶';$('#sample').ariaLabel='Прослушать пример приказа';if($('#speak'))$('#speak').textContent='▶ Послушать';$('.wave').classList.remove('live')}
+document.getElementById('marchAudio')?.addEventListener('play',stop)
+async function play(btn,ids,m){document.getElementById('marchAudio')?.pause();
+let pause=btn===playing;stop();if(pause)return;playing=btn;let id=seq;btn.textContent=btn.id==='sample'?'■':'■ Остановить';if(btn.id==='sample')btn.ariaLabel='Остановить пример'
+try{ctx??=new AudioContext();await ctx.resume();buf??=Promise.all(bank.map(s=>ctx.decodeAudioData(Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer)));let audio=await buf;if(seq!==id)return;let t=ctx.currentTime+.04;if(btn.id==='sample')$('.wave').classList.add('live')
+ids.forEach((n,j)=>{let s=ctx.createBufferSource(),g=ctx.createGain(),[a,b]=cuts[n][j],speed=(m===0?1.052:m===2&&j===2?1.155:.98)*.88,end=t+(b-a)/speed;s.buffer=audio[n];s.playbackRate.value=speed;s.connect(g).connect(ctx.destination);g.gain.setValueAtTime(0,t).linearRampToValueAtTime(1,t+.009).setValueAtTime(1,end-.025).linearRampToValueAtTime(0,end);s.start(t,a);s.stop(end);sources.push(s);if(j===2)s.onended=()=>{if(seq===id)stop()};t=end+[.085,.22,.165][m]})
+}catch(e){stop();btn.textContent='Ошибка звука';buf=null}}
+$('#sample').onclick=()=>play($('#sample'),[0,0,0],0);if($('#speak'))$('#speak').onclick=()=>play($('#speak'),indices(),mode)
+for(let j=0;j<90;j++)$('.wave').innerHTML+='<i style="height:'+(8+Math.abs(Math.sin(j*.112)*Math.cos(j*2.15))*90)+'%;animation-delay:-'+j*23+'ms"></i>'
+function render(){stop();$('#status').textContent='';let [a,b,c]=indices().map((n,j)=>words[j][n]),msg=[a[0],b[0],c[0]].join(' '),end='!.?'[mode];$('#signs').textContent=msg;$('#phrase').textContent=msg+end;let [u,o,v]=indices(),unit=['Watch','Garrison','Recon team','Repair swarm'][u],obj=['the gates','headquarters','the dock','the warehouse'][o],verb=['hold','block','inspect','leave'][v],cont=['holding','blocking','inspecting','leaving'][v];$('#enRadio').textContent=mode===0?unit+', '+verb+' '+obj+'!':mode===1?'The '+unit.toLowerCase()+' is '+cont+' '+obj+'.':'Is the '+unit.toLowerCase()+' '+cont+' '+obj+'?';$('#translation').textContent=a[1]+(mode?' '+c[2]:', '+c[1])+' '+b[1]+end}
+words.forEach((l,i)=>$('#slots').innerHTML+='<label>'+['Отряд','Объект','Действие'][i]+'<select>'+l.map(x=>'<option>'+x[0]+' · '+x[1]+'</option>').join('')+'</select></label>')
+$('#slots').onchange=render;options('#modes',['Приказ !','Доклад .','Вопрос ?'],i=>{mode=i;render()})
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText($('#phrase').textContent);$('#status').textContent='Фраза скопирована'}catch{let r=document.createRange();r.selectNodeContents($('#phrase'));getSelection().removeAllRanges();getSelection().addRange(r);$('#status').textContent='Фраза выделена. Нажмите Ctrl+C.'}}
+</script></body></html>
