@@ -1,0 +1,84 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ул-Са · Пульс</title>
+<link rel="stylesheet" href="guide.css?v=pulse3"><link rel="stylesheet" href="pulse.css"><body class="color"><header><div class="brand"><a class="logo" href="index.html"><svg width="33" height="42" viewBox="0 0 36 44" aria-hidden="true"><path fill="#992e20" fill-rule="evenodd" d="M18 0 35 22 18 44 1 22ZM18 9 8 22 18 35 28 22Z M18 15 23 22 18 29 13 22Z"/></svg>КОНТУР</a></div><button id="menu" aria-expanded="false" aria-controls="nav">Разделы ☰</button><nav id="nav"><a href="index.html">Главная</a><a href="history.html">Истоки</a><a href="language.html">Язык</a><a href="grammar.html">Грамматика</a><a href="radio.html">Сводки</a><a href="march.html">Марш</a><a href="dictionary.html">Словарь</a><a href="writing.html">Письмо</a><a href="pulse.html" aria-current="page" class="active">Пульс</a><a href="sources.html">Источники</a></nav><small>Редакция 0.3</small></header>
+<main id="pulse"><div class="row intro"><div><h1>Пульс<sup>03</sup></h1><p>Письмо Ул-Са читается от ключа вверх. Гласные связывают согласные.</p></div><div role="group"><a href="#echo">Большое полотно</a><a href="#gauge">Гласные</a><a href="#compare">Сравнение</a><a id="save" download>Шрифт ↓</a></div></div>
+
+<section id="loom">
+<div id="cloth"><div class="row"><small id="count"></small><button id="guide" aria-pressed="true">Скрыть подсказки</button></div>
+<div id="stack"></div><div id="base"></div></div>
+<aside><h2>Сосуд из слов</h2>
+<small>Ключ в основании</small><div id="keys"></div>
+<div class="row"><label for="message">Текст полотна</label><a href="#compare">К алфавиту ↓</a></div>
+<textarea id="message" rows="2" spellcheck="false">Вэк кар дар. Шир рум зин. Рон тэл кэс.</textarea>
+<p id="translation"></p>
+<p><span id="pattern"></span><br>От ключа вверх. Нечётные ряды читаются справа налево, чётные — слева направо.</p>
+<div class="row tools"><button id="step" class="on">Читать по шагам ↑</button><button id="resetStep">Сначала</button></div>
+<p id="readout" aria-live="polite"></p>
+<label style="display:block"><input type="checkbox" id="boxes" checked> Рамки гласных и Й</label>
+<a id="compactFile"  download="PulseVessel.ttf">Скачать шрифт полотна ↓</a></aside></section>
+<section id="echo">
+
+<div class="longLayout">
+<div class="paper" tabindex="0" aria-label="Полотно доклада, чтение от нижнего ключа"><div class="manuscript"></div></div>
+<div class="longPanel">
+<small>02 / Большое полотно · Доклад</small>
+<h2>Ответ с того берега</h2>
+<p>Это русский рассказ, записанный знаками Пульса. Трижды строки расходятся и снова сходятся. Сначала слышен стук, потом его повторяют на другом берегу. К рассвету становится видно, кто ответил.</p>
+<div role="group"><button class="on" id="echoFit">Весь узор</button><button id="echoZoom">Крупно</button></div>
+<label><input type="checkbox" id="echoPaint"> Выделить гласные</label>
+<div class="readLine"><div class="row"><small id="echoIndex"></small><div role="group"><button id="echoPrev" aria-label="Предыдущий ряд">↓</button><button id="echoNext" aria-label="Следующий ряд">↑</button></div></div><p id="echoLine"></p></div>
+<p class="sub">Читайте от ключа вверх. Нажмите на ряд, чтобы увидеть его кириллицей.</p>
+<div class="row editLabel"><label for="echoText">Авторская разбивка</label><small id="echoTotal"></small></div>
+<textarea id="echoText" wrap="off" spellcheck="false">Стук.
+Ещё один.
+Потом сразу два.
+Я прижал ухо к рельсу.
+За рекой, где вчера смыло мост,
+кто-то бил по железу тяжёлым ключом.
+На нашей стороне дежурный поднял руку.
+Даже дети в последнем вагоне
+перестали катать по полу
+пустую катушку.
+Слушали.
+Я вышел.
+Нашёл в траве
+старый костыль и ударил.
+Раз, ещё раз, потом дважды.
+Пока мы ждали, с крыши вагона
+вода натекла мне за воротник.
+За рекой повторили всё,
+даже паузу, когда я
+перехватил костыль
+поудобнее.
+Свои.
+К утру
+туман поредел.
+На той стороне реки
+мы увидели маленького человека.
+На нём была куртка путевого мастера,
+и рукава свисали почти до колен.
+Он стоял у обрыва и держал
+за руку ещё одного, поменьше.
+А тот изо всех сил
+тащил за собой
+на верёвке
+лодку.</textarea>
+<p class="sub">Перенос задаёт новый ряд. Первая строка текста ложится над ключом. Число слов выбираете вы.</p>
+<button id="echoRestore">Вернуть авторский узор</button>
+</div></div>
+</section>
+<section id="gauge"><div class="row"><h2>Гласные и Й</h2><small>Одинаковые рамки внутри каждого ряда</small></div>
+<p>Полотно · 380 × 480 единиц</p><div class="strip mini"></div>
+<p>Алфавит · 600 × 800 единиц</p><div class="strip big"></div></section>
+<div class="row" id="compare"><h2>Сравнение начертаний</h2><label><input id="toggle" type="checkbox" checked> Выделить гласные</label></div>
+
+<div class="bar"><input id="phrase" aria-label="Своя фраза" maxlength="96" placeholder="Введите свою фразу" value="И Й Ы • КРАЙ" spellcheck="false"><div role="group" id="examples"><button>Приказ</button><button>Доклад</button><button>Запрос</button><button>Й и И</button><button>Гласные</button></div></div><div id="note"></div>
+<div class="duo"><article><div class="row"><small><span id="prevName">02 / Пульс</span></small><small>Прежний</small></div><div class="sample" id="before"></div><span><span id="prevInfo">У каждой гласной свой силуэт. Внутренних точек нет.</span></span></article>
+<article><div class="row"><small>03 / Пульс</small><small style="color:#ff865f;opacity:1">Новый</small></div><div class="sample new" id="after"></div><span>Е и Ё — усечённый ромб. У Ё в центре точка.</span></article></div>
+<p id="meaning"></p>
+<div class="row settings"><label>Сравнить с <select id="prior"><option>02 · Пульс</option><option>01 · Импульс</option></select></label>
+<label>Форма О <select id="oshape"><option>Я из версии 02</option><option>Восьмиугольник из 02</option></select></label>
+<small>И без точки · Й с точкой</small></div>
+<div class="row section"><h2>Алфавит <span style="font:16px Consolas;color:#777">/ 33</span></h2><div role="group" id="filters"><button class="on">Все</button><button>Гласные</button><button>Согласные</button><button>Ь и Ъ</button></div></div>
+<div class="row" style="margin-bottom:14px"><div class="legend"><span style="color:#777">Слева — прежний знак</span><span>Справа — новый</span></div><div class="legend"><span><b class="red">А</b>Гласная</span><span><b>К</b>Согласная</span><span><b>Ь</b>Знак</span></div></div>
+<div class="grid" id="letters"></div><p>А, Я, У, Ю и Э взяты из первого «Импульса». Для Е использована форма Ё из второй версии. Й — исключение среди согласных. Она повторяет И с точкой внутри.</p>
+</main><footer><a href="writing.html">← Письмо</a><small>Ул-Са / 0.3</small><a href="sources.html">Источники →</a></footer><script src="pulse.js"></script></body></html>
